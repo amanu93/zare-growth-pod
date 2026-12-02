@@ -181,9 +181,39 @@ img { display: block; max-width: 100%; }
 }
 .site-header__logo { display: flex; align-items: center; text-decoration: none; }
 .site-header__logo img { height: 64px; width: auto; }
-.site-header__nav { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
-.nav-link { color: var(--muted-on-navy); font-weight: 600; font-size: 14px; text-decoration: none; }
-.nav-link:hover { color: var(--cyan); }
+
+/* Pod toggle: switches between the Growth Pods and Build Pods panels */
+
+.pod-toggle {
+  max-width: var(--container);
+  margin: 32px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  background: var(--card-navy);
+  border-radius: 14px;
+}
+.pod-toggle__option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: var(--white);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.pod-toggle__option:hover { color: var(--cyan); }
+.pod-toggle__name { font-size: 17px; font-weight: 800; }
+.pod-toggle__desc { font-size: 13px; color: var(--muted-on-navy); }
+.pod-toggle__option[aria-current="true"] { background: var(--cyan); color: var(--deep-navy); }
+.pod-toggle__option[aria-current="true"]:hover { color: var(--deep-navy); }
+.pod-toggle__option[aria-current="true"] .pod-toggle__desc { color: var(--deep-navy); }
+
+.pod[hidden] { display: none; }
 
 .hero { padding: 64px var(--gutter) 80px; }
 .hero .container { gap: 64px; }
@@ -358,8 +388,8 @@ img { display: block; max-width: 100%; }
 
 /* CTA footer */
 
-.site-footer { padding: 80px var(--gutter) 56px; }
-.site-footer .container { gap: 48px; }
+.cta-section { padding: 80px var(--gutter) 48px; }
+.site-footer { padding: 0 var(--gutter) 56px; }
 
 .cta { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
 .cta__copy { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -419,5 +449,10 @@ img { display: block; max-width: 100%; }
 
   .grid--4 { grid-template-columns: 1fr; }
 
-  .site-footer { padding-top: 64px; padding-bottom: 48px; }
+  .cta-section { padding-top: 64px; padding-bottom: 40px; }
+  .site-footer { padding-bottom: 48px; }
+  .pod-toggle { margin-top: 24px; }
+  .pod-toggle__option { padding: 10px 8px; }
+  .pod-toggle__name { font-size: 15px; }
+  .pod-toggle__desc { font-size: 12px; }
 }
