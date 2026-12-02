@@ -1,4 +1,4 @@
-/* Zare Growth Pods
+/* Zare Growth Pods and Build Pods (shared by both pages)
    Brand tokens from the Zare Innovations brand guidelines (brand/zare-brand-guidelines.pdf).
    Gotham is the brand face; Montserrat is the web substitute. To switch to Gotham,
    add its @font-face rules below and put "Gotham" first in --font. */
@@ -115,6 +115,7 @@ img { display: block; max-width: 100%; }
 
 .grid { display: grid; gap: 24px; }
 .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid > * { min-width: 0; }
 
@@ -180,6 +181,9 @@ img { display: block; max-width: 100%; }
 }
 .site-header__logo { display: flex; align-items: center; text-decoration: none; }
 .site-header__logo img { height: 64px; width: auto; }
+.site-header__nav { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.nav-link { color: var(--muted-on-navy); font-weight: 600; font-size: 14px; text-decoration: none; }
+.nav-link:hover { color: var(--cyan); }
 
 .hero { padding: 64px var(--gutter) 80px; }
 .hero .container { gap: 64px; }
@@ -207,88 +211,6 @@ img { display: block; max-width: 100%; }
 
 .hero__note { font-size: 14px; line-height: 1.5; color: var(--muted-on-navy); }
 
-/* What you get: stat rows */
-
-.stats { display: flex; flex-direction: column; gap: 16px; }
-
-.stat-row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  align-items: center;
-  padding: 28px 32px;
-  background: var(--white);
-  border-radius: 16px;
-}
-.stat-row > * { min-width: 0; }
-.stat-row--guaranteed { border: 2px solid var(--cyan); }
-
-.stat-row__label { display: flex; flex-direction: column; gap: 6px; }
-.stat-row__label p { font-size: 17px; font-weight: 700; color: var(--dark-blue); }
-
-.stat { display: flex; flex-direction: column; }
-.stat__value { font-size: 40px; font-weight: 800; line-height: 1; color: var(--dark-blue); white-space: nowrap; }
-.stat__caption { font-size: 13px; color: var(--muted); margin-top: 6px; }
-
-.stat-row__note { grid-column: span 2; font-size: 14px; line-height: 1.5; color: var(--muted); }
-
-.subhead { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
-.subhead h3 { font-size: 24px; font-weight: 800; color: var(--dark-blue); }
-.subhead p { font-size: 15px; line-height: 1.5; color: var(--muted); }
-
-/* Tables */
-
-.table-wrap {
-  overflow-x: auto;
-  background: var(--white);
-  border-radius: 16px;
-  padding: 8px 8px 0;
-}
-
-table { border-collapse: collapse; width: 100%; }
-
-th, td {
-  text-align: left;
-  vertical-align: middle;
-  padding: 18px 16px;
-  border-bottom: 1px solid var(--border);
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-thead th {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border-bottom: 2px solid var(--dark-blue);
-}
-
-tbody th { font-weight: 600; }
-tbody tr:last-child > * { border-bottom: none; }
-
-.col-label { width: 40%; }
-.cell-muted { color: var(--muted); }
-.cell-target { font-weight: 800; font-size: 20px; }
-.cell-target small { font-size: 13px; font-weight: 500; color: var(--muted); }
-
-/* Cost comparison table on navy */
-
-.table-wrap--navy { background: var(--card-navy); }
-.table-wrap--navy thead th { color: var(--muted-on-navy); border-bottom: 2px solid var(--cyan); }
-.table-wrap--navy .col-label { width: 34%; }
-.table-wrap--navy tbody th,
-.table-wrap--navy tbody td { border-bottom: 1px solid var(--rule-on-navy); }
-.table-wrap--navy tbody tr:last-child > * { border-bottom: none; }
-.table-wrap--navy tbody th { color: var(--white); font-weight: 400; }
-.table-wrap--navy .row-zare th { font-weight: 800; }
-.table-wrap--navy .row-zare td { color: var(--cyan); font-weight: 800; font-size: 22px; }
-.cost { color: var(--white); }
-.table-wrap--navy .badge { margin-top: 6px; }
-
-.cost-note { font-size: 13px; line-height: 1.55; color: var(--muted-on-navy); max-width: 860px; }
-
 /* Team / pod cards */
 
 .pod-card {
@@ -306,7 +228,11 @@ tbody tr:last-child > * { border-bottom: none; }
   box-shadow: 0 10px 28px rgba(10, 41, 59, 0.08);
   transform: translateY(-2px);
 }
-.pod-card > h3 { font-size: 26px; font-weight: 800; color: var(--dark-blue); }
+.pod-card__head { display: flex; flex-direction: column; gap: 6px; }
+.pod-card__head h3 { font-size: 26px; font-weight: 800; color: var(--dark-blue); }
+.pod-card__price { font-size: 17px; font-weight: 700; color: var(--dark-blue); }
+.pod-card__price span { font-weight: 400; color: var(--muted); }
+.pod-card__best { font-size: 14px; line-height: 1.5; color: var(--muted); }
 
 .roles { display: flex; flex-direction: column; gap: 16px; }
 .role { display: flex; flex-direction: column; gap: 4px; }
@@ -324,19 +250,58 @@ tbody tr:last-child > * { border-bottom: none; }
 .info-box__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .info-box h3 { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dark-blue); }
 .info-box p { font-size: 15px; line-height: 1.55; color: var(--dark-blue); }
+.section--surface .info-box { background: var(--white); }
 
-/* How we measure it */
+/* Numbered steps */
 
-.measure-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 28px;
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 16px;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 4px 18px;
+  padding: 24px;
   background: var(--white);
   border-radius: 16px;
 }
-.measure-card h3 { font-size: 19px; font-weight: 800; color: var(--dark-blue); }
-.measure-card p { font-size: 15px; line-height: 1.6; color: var(--dark-blue); }
+.section--white .steps li { background: var(--surface); }
+.steps li::before {
+  content: counter(step);
+  grid-row: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--cyan);
+  color: var(--deep-navy);
+  font-weight: 800;
+  font-size: 18px;
+  border-radius: 50%;
+}
+.steps h3 { font-size: 18px; font-weight: 800; color: var(--dark-blue); }
+.steps p { font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+/* Figures on navy */
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  background: var(--card-navy);
+  border-radius: 16px;
+}
+.stat-tile__value { font-size: 48px; font-weight: 800; line-height: 1; color: var(--cyan); }
+.stat-tile p { font-size: 16px; line-height: 1.55; color: var(--white); }
+.cost-note { font-size: 13px; line-height: 1.55; color: var(--muted-on-navy); max-width: 860px; }
 
 /* What each pod does */
 
@@ -366,13 +331,13 @@ tbody tr:last-child > * { border-bottom: none; }
 .icon-check { color: var(--dark-blue); }
 .icon-plus { color: var(--cyan); }
 
-/* Guarantee */
+/* Commitments (cyan section) */
 
 .section--cyan .container { gap: 32px; }
-.guarantee__head { display: flex; flex-direction: column; gap: 14px; max-width: 800px; }
-.guarantee__head .eyebrow { color: var(--dark-blue); }
+.commit__head { display: flex; flex-direction: column; gap: 14px; max-width: 800px; }
+.commit__head .eyebrow { color: var(--dark-blue); }
 .section--cyan .h2 { color: var(--deep-navy); }
-.guarantee__head .lead { color: var(--deep-navy); }
+.commit__head .lead { color: var(--deep-navy); }
 .section--cyan .grid { gap: 16px; }
 
 .promise {
@@ -383,6 +348,10 @@ tbody tr:last-child > * { border-bottom: none; }
   line-height: 1.5;
   color: var(--deep-navy);
 }
+.promise h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+.promise .checklist { color: var(--deep-navy); margin-top: 12px; }
+.promise .icon-check, .promise .icon-cross { color: var(--deep-navy); }
+.commit__note { font-size: 15px; line-height: 1.55; color: var(--deep-navy); max-width: 860px; }
 
 /* CTA footer */
 
@@ -393,6 +362,8 @@ tbody tr:last-child > * { border-bottom: none; }
 .cta__copy { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .cta__copy .h2 { font-size: 36px; }
 .cta__copy p { font-size: 17px; line-height: 1.5; color: var(--muted-on-navy); }
+.cta__link { color: var(--white); }
+.cta__link:hover { color: var(--cyan); }
 
 .footer-bottom {
   display: flex;
@@ -420,7 +391,7 @@ tbody tr:last-child > * { border-bottom: none; }
 
 @media (max-width: 900px) {
   .grid--3, .grid--2 { grid-template-columns: 1fr; }
-  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero h1 { font-size: 40px; }
   .h2, .cta__copy .h2 { font-size: 30px; }
 }
@@ -437,17 +408,13 @@ tbody tr:last-child > * { border-bottom: none; }
   .h2, .cta__copy .h2 { font-size: 28px; }
   .lead { font-size: 17px; }
 
-  .stat-row { padding: 24px 20px; }
-  .stat-row__label { grid-column: 1 / -1; }
-  .stat__value { font-size: 30px; }
+  .stat-tile__value { font-size: 40px; }
+  .steps li { padding: 20px; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 14px; }
+  .steps li::before { width: 36px; height: 36px; font-size: 16px; }
 
   .pod-card, .include-card { padding: 24px; }
 
-  .table-wrap table { min-width: 560px; }
+  .grid--4 { grid-template-columns: 1fr; }
 
   .site-footer { padding-top: 64px; padding-bottom: 48px; }
-}
-
-@media (max-width: 400px) {
-  .stat-row { grid-template-columns: 1fr; }
 }
