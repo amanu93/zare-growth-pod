@@ -1,13 +1,13 @@
 # Zare Growth Pods and Build Pods sales pages
 
-A static site with two sales pages: Growth Pods at `/` and Build Pods at `/build-pods/`. Plain HTML, CSS and a few lines of vanilla JavaScript; no framework and no build step.
+A static site with one page that holds both offers. A toggle at the top switches between Growth Pods (`/#growth-pods`, the default) and Build Pods (`/#build-pods`); each hash is a shareable link. Plain HTML, CSS and a few lines of vanilla JavaScript; no framework and no build step.
 
 ```
 public/                 Everything that gets deployed
-  index.html            Growth Pods page
-  build-pods/index.html Build Pods page (links to shared files with ../)
-  styles.css            All styles for both pages; brand tokens are CSS variables at the top
-  script.js             Booking link constant, scroll fade-in
+  index.html            Both pods, each in its own `<div class="pod">` panel
+  build-pods/index.html Redirect to /#build-pods, so the old link keeps working
+  styles.css            All styles; brand tokens are CSS variables at the top
+  script.js             Booking link constant, pod toggle, scroll fade-in
   fonts/                Self-hosted Montserrat (300 to 800), SIL Open Font License
   assets/               Web-sized logo and Open Graph share image
   favicon.svg, favicon.ico, favicon-32.png, apple-touch-icon.png, icon-512.png
@@ -37,11 +37,11 @@ Then open http://localhost:8000.
 
 ## Common edits
 
-- **Booking link:** change `BOOKING_URL` at the top of `public/script.js`. The `href` on the two booking buttons in each page is a fallback for visitors without JavaScript, so update it too.
+- **Booking link:** change `BOOKING_URL` at the top of `public/script.js`. The `href` on the booking buttons in `index.html` is a fallback for visitors without JavaScript, so update it too.
 - **Brand colors:** the CSS variables in `:root` at the top of `public/styles.css`.
 - **Switching to Gotham:** put the licensed `.woff2` files in `public/fonts/`, add `@font-face` rules for them at the top of `styles.css`, and move `"Gotham"` to the front of `--font`. Update the two `<link rel="preload">` tags in `index.html` to point at the Gotham files.
 - **Logos and icons:** replace the originals in `brand/` and run `python3 scripts/optimize_images.py` (needs `pip install Pillow`). `public/favicon.svg` uses the paths from `brand/bolt-navy.svg` and switches to the white colorway (`bolt-white.svg`) when the browser is in dark mode; update its paths if the mark changes.
 
 ## Site URL
 
-Both pages point their canonical link, `og:url`, `og:image` and `twitter:image` at `https://zare-growth-pod.vercel.app/`. When you move to a custom domain, replace that URL in the `<head>` of `public/index.html` and `public/build-pods/index.html` (four places each).
+The page points its canonical link, `og:url`, `og:image` and `twitter:image` at `https://zare-growth-pod.vercel.app/`. When you move to a custom domain, replace that URL in the `<head>` of `public/index.html` (four places) and the canonical link in `public/build-pods/index.html`.
