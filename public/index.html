@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zare Growth Pods and Build Pods</title>
-<meta name="description" content="Your own sales and marketing team or your own tech team, fully managed by Zare. Dedicated people who work only for you, for one fixed monthly fee.">
+<title>Zare Growth Pods</title>
+<meta name="description" content="Your own sales and marketing team, without the hiring. A dedicated team that works under your direction, with our people, infrastructure and technical support. One monthly invoice.">
 <meta name="theme-color" content="#0a293b">
 <link rel="canonical" href="https://zare-growth-pod.vercel.app/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zare Innovations">
-<meta property="og:title" content="Zare Growth Pods and Build Pods">
-<meta property="og:description" content="Your own sales and marketing team or your own tech team, fully managed by Zare. Dedicated people who work only for you, for one fixed monthly fee.">
+<meta property="og:title" content="Zare Growth Pods">
+<meta property="og:description" content="Your own sales and marketing team, without the hiring. A dedicated team that works under your direction, with our people, infrastructure and technical support. One monthly invoice.">
 <meta property="og:url" content="https://zare-growth-pod.vercel.app/">
 <meta property="og:image" content="https://zare-growth-pod.vercel.app/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zare Innovations logo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zare Growth Pods and Build Pods">
-<meta name="twitter:description" content="Your own sales and marketing team or your own tech team, fully managed by Zare. Dedicated people who work only for you, for one fixed monthly fee.">
+<meta name="twitter:title" content="Zare Growth Pods">
+<meta name="twitter:description" content="Your own sales and marketing team, without the hiring. A dedicated team that works under your direction, with our people, infrastructure and technical support. One monthly invoice.">
 <meta name="twitter:image" content="https://zare-growth-pod.vercel.app/assets/og-image.png">
 
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -31,7 +31,7 @@
 <link rel="preload" href="fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-pod="growth">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -45,17 +45,16 @@
     <a class="site-header__logo" href="https://www.zareinnovations.com">
       <img src="assets/zare-logo-dark.png" alt="Zare Innovations" width="147" height="64" fetchpriority="high">
     </a>
+    <nav class="pod-switch pod-switch--growth" aria-label="Switch between Growth Pods and Build Pods">
+      <a class="pod-switch__label" href="./" aria-current="page">Growth Pods</a>
+      <a class="pod-switch__track" href="build-pods/" aria-hidden="true" tabindex="-1"><span class="pod-switch__knob"></span></a>
+      <a class="pod-switch__label" href="build-pods/">Build Pods</a>
+    </nav>
     <a class="btn" data-booking href="https://calendly.com/emanuel-ypgh/30min" target="_blank" rel="noopener">Book a call</a>
   </header>
-  <nav class="pod-toggle" aria-label="Choose a pod">
-    <a class="pod-toggle__option" href="#growth-pods" data-pod-link="growth-pods" aria-current="true"><span class="pod-toggle__name">Growth Pods</span><span class="pod-toggle__desc">Sales and marketing team</span></a>
-    <a class="pod-toggle__option" href="#build-pods" data-pod-link="build-pods"><span class="pod-toggle__name">Build Pods</span><span class="pod-toggle__desc">Software team</span></a>
-  </nav>
 </div>
 
 <main id="main" tabindex="-1">
-
-<div class="pod" id="growth-pods" data-pod data-title="Zare Growth Pods">
 
 <!-- HERO -->
 <section class="section--navy hero on-dark" aria-labelledby="g-hero-title">
@@ -254,276 +253,12 @@
     <div class="cta">
       <div class="cta__copy">
         <h2 class="h2">Get your own growth team</h2>
-        <p>Tell us the work you want off your plate. In 30 minutes we will tell you which pod fits. Need software built rather than sales capacity? See <a class="cta__link" href="#build-pods">Build Pods</a>.</p>
+        <p>Tell us the work you want off your plate. In 30 minutes we will tell you which pod fits. Need software built rather than sales capacity? See <a class="cta__link" href="build-pods/">Build Pods</a>.</p>
       </div>
       <a class="btn btn--lg" data-booking href="https://calendly.com/emanuel-ypgh/30min" target="_blank" rel="noopener">Book a 30-minute call</a>
     </div>
   </div>
 </section>
-
-</div>
-
-<div class="pod" id="build-pods" data-pod data-title="Zare Build Pods">
-
-<!-- HERO -->
-<section class="section--navy hero on-dark" aria-labelledby="b-hero-title">
-  <div class="container">
-    <div class="hero__intro">
-      <p class="eyebrow">Zare Build Pods</p>
-      <h1 id="b-hero-title">Your own tech team. <span class="accent">Build whatever you want.</span></h1>
-      <p class="hero__sub">Until now, getting software built meant contracting an agency, and paying agency prices, every single time. A Build Pod is an engineering team of your own: developers, a project manager, a senior technical lead and QA. Fully managed by Zare. One fixed monthly fee.</p>
-    </div>
-
-    <div class="grid grid--3">
-      <div class="price-card"><span class="price-card__tier">Starter Pod</span><span class="price-card__price">$4,000</span><span class="price-card__period">per month</span><span class="price-card__summary">One internal tool at a time</span></div>
-      <div class="price-card"><span class="price-card__tier">Core Pod</span><span class="price-card__price">$8,000</span><span class="price-card__period">per month</span><span class="price-card__summary">Several tools in parallel, or a first product for market</span></div>
-      <div class="price-card"><span class="price-card__tier">Scale Pod</span><span class="price-card__price">$15,000</span><span class="price-card__period">per month</span><span class="price-card__summary">Ongoing product development</span></div>
-    </div>
-    <p class="hero__note">Your first 2 weeks are Discovery, at no extra charge. After launch, we stay with you.</p>
-  </div>
-</section>
-
-<!-- AGENCY VS YOUR OWN TEAM -->
-<section class="section section--surface" aria-labelledby="b-why">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="h2" id="b-why">You used to need an agency for every build. Not anymore.</h2>
-      <p class="lead">Agencies are expensive, and you pay again every time you need something new: another quote, another contract, another invoice, and a team that moves on the day you launch. A Build Pod is a different deal. The team is yours, it stays, and it builds whatever you put in front of it.</p>
-    </div>
-    <div class="grid grid--2">
-      <div class="include-card">
-        <h3>Before: an agency, project by project</h3>
-        <ul class="checklist">
-          <li><svg class="icon-cross" aria-hidden="true" focusable="false"><use href="#icon-cross"/></svg>Agency prices, and a separate quote and contract for every build</li>
-          <li><svg class="icon-cross" aria-hidden="true" focusable="false"><use href="#icon-cross"/></svg>A team that learns your business, then leaves at launch</li>
-          <li><svg class="icon-cross" aria-hidden="true" focusable="false"><use href="#icon-cross"/></svg>Changes after launch mean a new project and a new bill</li>
-          <li><svg class="icon-cross" aria-hidden="true" focusable="false"><use href="#icon-cross"/></svg>You wait in their queue behind other clients</li>
-        </ul>
-      </div>
-      <div class="include-card include-card--featured">
-        <h3>Now: your own Build Pod</h3>
-        <ul class="checklist">
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>One fixed monthly fee. Everything on your list gets built, in the order you choose</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>The same people every month, working only for you and learning your business as they go</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>New idea? It goes on the list. Change priorities every two weeks, with no new contract</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>The team stays after launch, fixing and improving what it built</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>You own every line of code, every design and every account</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WHAT YOU CAN BUILD -->
-<section class="section section--white" aria-labelledby="b-build">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="h2" id="b-build">Whatever is next on your list, your team builds it</h2>
-      <p class="lead">Software is never one project. There is always the next dashboard, the next automation, the next portal. With a Build Pod you stop asking what each one will cost and start deciding what to build first.</p>
-    </div>
-    <div class="grid grid--3">
-      <div class="info-box"><h3>Internal tools</h3><p>Dashboards, ordering tools and the systems your team runs the business on.</p></div>
-      <div class="info-box"><h3>Customer portals and web apps</h3><p>Web applications and portals your customers log into.</p></div>
-      <div class="info-box"><h3>Automations and AI assistants</h3><p>Automate the repetitive work and put AI assistants to use in your operations.</p></div>
-      <div class="info-box"><h3>Products for market</h3><p>Take a new product to market with a full-time senior technical lead on Core or Scale.</p></div>
-      <div class="info-box"><h3>Integrations</h3><p>Connect your tools through services with documented, public APIs.</p></div>
-      <div class="info-box"><h3>No CTO needed</h3><p>You do not have to manage engineers. A Zare project manager runs the team against your priorities. You decide what to build; we deliver working software.</p></div>
-    </div>
-    <p class="fineprint">AI has made software faster to build. It has not made it easier to build software that is secure, reliable and able to grow with your business. That still takes experienced engineers who understand your operations, test what they ship, and stay with the product after launch.</p>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="section section--surface" aria-labelledby="b-how">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="h2" id="b-how">From idea to working software</h2>
-    </div>
-    <ol class="steps">
-      <li><h3>Discovery: your first 2 weeks, no extra charge</h3><p>Before a line of code is written, a Zare project manager and a senior engineer study how your business runs and map its processes. If you know what you want, we scope it. If not, we recommend the tools that would save the most time or money. You receive a process map, a prioritized roadmap and effort estimates.</p></li>
-      <li><h3>Team assembly</h3><p>We assign your dedicated developers and project manager, and you meet the team.</p></li>
-      <li><h3>Build in two-week cycles</h3><p>Your project manager turns your priorities into a backlog. The team builds, tests and demonstrates working software every two weeks.</p></li>
-      <li><h3>Launch</h3><p>We deploy into hosting accounts you own, and hand over all code and documentation.</p></li>
-      <li><h3>We stay along for the ride</h3><p>Launch is not goodbye. The same team keeps building the next thing on your list. Change tier as your needs change, or step down to a maintenance plan.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- WE STAY -->
-<section class="section section--cyan" aria-labelledby="b-ride">
-  <div class="container">
-    <div class="commit__head">
-      <p class="eyebrow">After launch</p>
-      <h2 class="h2" id="b-ride">An agency ships and leaves. We stay along for the ride.</h2>
-      <p class="lead">Launch day is where most software projects are abandoned and where yours starts to matter. Your Build Pod is still there the next morning: the same people, who already know your business and your code.</p>
-    </div>
-    <div class="grid grid--3">
-      <div class="promise"><h3>Fix and improve</h3>Defects in what the team built get fixed, and real users always show you what to improve next.</div>
-      <div class="promise"><h3>Build the next thing</h3>The roadmap does not end at launch. The next tool on your list starts in the next two-week cycle.</div>
-      <div class="promise"><h3>Grow or slow down</h3>Move up a tier when you need more, or step down to a Sustain plan when you need less. Either way, we are still your team.</div>
-    </div>
-  </div>
-</section>
-
-<!-- TIERS -->
-<section class="section section--white" aria-labelledby="b-tiers">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="h2" id="b-tiers">Pick the size of your team</h2>
-      <p class="lead">Three sizes, one fixed monthly fee each. Discovery is included in all of them.</p>
-    </div>
-    <div class="grid grid--3">
-      <article class="pod-card">
-        <div class="pod-card__head"><h3>Starter Pod</h3><p class="pod-card__price">$4,000 <span>per month</span></p><p class="pod-card__best">Best for one internal tool at a time.</p></div>
-        <ul class="checklist">
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>1 full-time Full Stack Developer (II)</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Project manager and business analyst, 40 hours</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>QA, 40 hours</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Senior technical lead, 16 hours</li>
-        </ul>
-      </article>
-      <article class="pod-card pod-card--featured">
-        <div class="pod-card__head"><h3>Core Pod</h3><p class="pod-card__price">$8,000 <span>per month</span></p><p class="pod-card__best">Best for several tools in parallel, or a first product for market.</p></div>
-        <ul class="checklist">
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>1 senior Full Stack Developer (III) as technical lead</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>1 Full Stack Developer (II)</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Project manager and business analyst, half time</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>QA, half time</li>
-        </ul>
-      </article>
-      <article class="pod-card">
-        <div class="pod-card__head"><h3>Scale Pod</h3><p class="pod-card__price">$15,000 <span>per month</span></p><p class="pod-card__best">Best for ongoing product development.</p></div>
-        <ul class="checklist">
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>1 senior Full Stack Developer (III) as technical lead</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>2 Full Stack Developers (II)</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Project manager and business analyst, full time</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>QA, full time</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>DevOps, 40 hours</li>
-        </ul>
-      </article>
-    </div>
-    <div class="grid grid--2">
-      <div class="info-box">
-        <div class="info-box__head"><h3>Discovery</h3><span class="pill">Included, no extra charge</span></div>
-        <p>The first 2 weeks of every pod. A senior project manager and a senior engineer map your business and hand you a prioritized roadmap.</p>
-      </div>
-      <div class="info-box">
-        <div class="info-box__head"><h3>Sustain</h3><span class="pill">$950 to $4,400+ per month</span></div>
-        <p>When the main build is done and you need less, step down to our Essential, Growth or Dedicated maintenance plans. We keep your software running.</p>
-      </div>
-    </div>
-    <p class="fineprint">Roles can be swapped or added (mobile developer, AI/ML engineer, UI/UX designer) at the published rate, with the fee adjusted to match. For customer-facing products we recommend Core or Scale, which include a full-time senior technical lead.</p>
-  </div>
-</section>
-
-<!-- COST -->
-<section class="section section--navy on-dark" aria-labelledby="b-cost">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="h2" id="b-cost">A full engineering department, without hiring one</h2>
-      <p class="lead">No recruiting, no payroll, no office, no engineering manager to find. Our engineers are based in Ethiopia and employed by Zare, and the team is senior-led from day one.</p>
-    </div>
-    <div class="grid grid--2">
-      <div class="stat-tile"><span class="stat-tile__value">50 to 70%</span><p>below the cost of equivalent US or EU hiring.</p></div>
-      <div class="stat-tile"><span class="stat-tile__value">100%</span><p>of the code, designs, documentation and accounts are yours.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHAT'S INCLUDED -->
-<section class="section section--white" aria-labelledby="b-included">
-  <div class="container">
-    <h2 class="h2" id="b-included">What the monthly fee covers</h2>
-    <div class="grid grid--2">
-      <div class="include-card">
-        <h3>Included</h3>
-        <ul class="checklist">
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>A managed team: dedicated developers, a project manager and business analyst, a senior technical lead, and QA testing</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Building from scratch: web applications, internal tools, portals, automations and AI assistants</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Standard integrations with services that have documented, public APIs</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Two-week delivery cycles with demos, a shared communication channel and a monthly progress report</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Code review, testing, version control and documentation</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Deployment into your hosting accounts</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Fixes to defects in software the team built, within normal capacity</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>All employment and workplace infrastructure for the team</li>
-        </ul>
-      </div>
-      <div class="include-card">
-        <h3>Priced separately</h3>
-        <ul class="checklist">
-          <li><svg class="icon-plus" aria-hidden="true" focusable="false"><use href="#icon-plus"/></svg>Hosting and cloud bills: in your name, paid by you directly</li>
-          <li><svg class="icon-plus" aria-hidden="true" focusable="false"><use href="#icon-plus"/></svg>Subscriptions, licenses, domains and app store accounts: yours, or billed at cost with no markup if we pay with your approval</li>
-          <li><svg class="icon-plus" aria-hidden="true" focusable="false"><use href="#icon-plus"/></svg>AI model and API usage: yours, or billed at cost with no markup</li>
-          <li><svg class="icon-plus" aria-hidden="true" focusable="false"><use href="#icon-plus"/></svg>Integrations that depend on a third party, such as bank and payment integrations needing a partner agreement, certification or another organization's approval: quoted separately</li>
-          <li><svg class="icon-plus" aria-hidden="true" focusable="false"><use href="#icon-plus"/></svg>Extra roles: added at the published rate</li>
-          <li><svg class="icon-plus" aria-hidden="true" focusable="false"><use href="#icon-plus"/></svg>Independent security testing and certification: quoted separately</li>
-          <li><svg class="icon-plus" aria-hidden="true" focusable="false"><use href="#icon-plus"/></svg>Response-time guarantees and after-hours support: through a Sustain plan</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- OWNERSHIP AND TERMS -->
-<section class="section section--surface" aria-labelledby="b-ownership">
-  <div class="container">
-    <h2 class="h2" id="b-ownership">You own everything we build</h2>
-    <div class="grid grid--2">
-      <div class="info-box">
-        <h3>Ownership</h3>
-        <p>You own the source code, designs, documentation, repository, hosting accounts and business data in full. Zare owns only the employment of the team.</p>
-      </div>
-      <div class="info-box">
-        <h3>Terms</h3>
-        <p>A 3-month minimum, then our standard 12-month term. Pods are billed monthly, and your first 2 weeks are Discovery at no extra charge. You can change tier or step down to Sustain by written agreement.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMMITMENTS -->
-<section class="section section--cyan" aria-labelledby="b-commitments">
-  <div class="container">
-    <div class="commit__head">
-      <p class="eyebrow">Our commitments</p>
-      <h2 class="h2" id="b-commitments">Working software, every two weeks.</h2>
-      <p class="lead">We are accountable for working software that meets the acceptance criteria and engineering standards we agree with you. You decide what to build, and the business results of using it are yours.</p>
-    </div>
-    <div class="grid grid--2">
-      <div class="promise">
-        <h3>We commit to</h3>
-        <ul class="checklist">
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Working software demonstrated every two weeks, tested against agreed acceptance criteria</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>A roadmap with forecast dates, updated every cycle</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Engineering standards on everything we ship</li>
-          <li><svg class="icon-check" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>A stable, dedicated team, with replacement and handover managed by Zare</li>
-        </ul>
-      </div>
-      <div class="promise">
-        <h3>We do not commit to</h3>
-        <ul class="checklist">
-          <li><svg class="icon-cross" aria-hidden="true" focusable="false"><use href="#icon-cross"/></svg>Fixed delivery dates. Forecasts are estimates, because priorities change.</li>
-          <li><svg class="icon-cross" aria-hidden="true" focusable="false"><use href="#icon-cross"/></svg>Business results: adoption, sales, savings or market success.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="commit__note">Need a guaranteed scope, price and date? Ask us about our fixed-price Implementation Services.</p>
-  </div>
-</section>
-
-<section class="cta-section section--navy on-dark" aria-label="Book a call">
-  <div class="container">
-    <div class="cta">
-      <div class="cta__copy">
-        <h2 class="h2">Get your own tech team</h2>
-        <p>Tell us what you want built. In 30 minutes we will tell you which pod fits and how your first two weeks of Discovery will run. Need sales and marketing capacity instead? See <a class="cta__link" href="#growth-pods">Growth Pods</a>.</p>
-      </div>
-      <a class="btn btn--lg" data-booking href="https://calendly.com/emanuel-ypgh/30min" target="_blank" rel="noopener">Book a 30-minute call</a>
-    </div>
-  </div>
-</section>
-
-</div>
 
 </main>
 

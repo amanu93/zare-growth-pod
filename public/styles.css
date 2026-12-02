@@ -182,38 +182,33 @@ img { display: block; max-width: 100%; }
 .site-header__logo { display: flex; align-items: center; text-decoration: none; }
 .site-header__logo img { height: 64px; width: auto; }
 
-/* Pod toggle: switches between the Growth Pods and Build Pods panels */
+/* Pod switch: moves between the Growth Pods and Build Pods pages */
 
-.pod-toggle {
-  max-width: var(--container);
-  margin: 32px auto 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  padding: 6px;
-  background: var(--card-navy);
-  border-radius: 14px;
-}
-.pod-toggle__option {
+@view-transition { navigation: auto; }
+
+.pod-switch { display: flex; align-items: center; gap: 12px; }
+.pod-switch__label { color: var(--muted-on-navy); font-weight: 700; font-size: 15px; text-decoration: none; }
+.pod-switch__label:hover { color: var(--cyan); }
+.pod-switch__label[aria-current="page"] { color: var(--white); }
+.pod-switch__track {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 12px 16px;
-  border-radius: 10px;
-  color: var(--white);
-  text-align: center;
-  text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  flex: none;
+  width: 56px;
+  height: 30px;
+  padding: 3px;
+  background: var(--card-navy);
+  border: 2px solid var(--cyan);
+  border-radius: 99px;
 }
-.pod-toggle__option:hover { color: var(--cyan); }
-.pod-toggle__name { font-size: 17px; font-weight: 800; }
-.pod-toggle__desc { font-size: 13px; color: var(--muted-on-navy); }
-.pod-toggle__option[aria-current="true"] { background: var(--cyan); color: var(--deep-navy); }
-.pod-toggle__option[aria-current="true"]:hover { color: var(--deep-navy); }
-.pod-toggle__option[aria-current="true"] .pod-toggle__desc { color: var(--deep-navy); }
-
-.pod[hidden] { display: none; }
+.pod-switch__knob {
+  width: 20px;
+  height: 20px;
+  background: var(--cyan);
+  border-radius: 50%;
+  view-transition-name: pod-knob;
+}
+.pod-switch--build .pod-switch__knob { margin-left: auto; }
 
 .hero { padding: 64px var(--gutter) 80px; }
 .hero .container { gap: 64px; }
@@ -425,6 +420,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 900px) {
   .grid--3, .grid--2 { grid-template-columns: 1fr; }
   .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pod-switch { order: 3; flex-basis: 100%; justify-content: center; }
   .hero h1 { font-size: 40px; }
   .h2, .cta__copy .h2 { font-size: 30px; }
 }
@@ -451,8 +447,4 @@ img { display: block; max-width: 100%; }
 
   .cta-section { padding-top: 64px; padding-bottom: 40px; }
   .site-footer { padding-bottom: 48px; }
-  .pod-toggle { margin-top: 24px; }
-  .pod-toggle__option { padding: 10px 8px; }
-  .pod-toggle__name { font-size: 15px; }
-  .pod-toggle__desc { font-size: 12px; }
 }
