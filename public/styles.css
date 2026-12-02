@@ -314,6 +314,9 @@ img { display: block; max-width: 100%; }
   border-radius: 16px;
 }
 .include-card h3 { font-size: 19px; font-weight: 800; color: var(--dark-blue); }
+.section--surface .include-card { background: var(--white); }
+.include-card--featured { border: 2px solid var(--cyan); }
+.icon-cross { color: var(--muted); }
 
 .checklist {
   margin: 0;
