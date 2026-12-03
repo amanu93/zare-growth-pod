@@ -386,14 +386,24 @@ tbody tr:last-child > * { border-bottom: none; }
   margin: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 24px;
   padding: 32px;
   background: var(--surface);
   border-left: 4px solid var(--cyan);
   border-radius: 16px;
 }
-.quote-card blockquote { margin: 0; }
+.quote-card__logo {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  padding: 8px 14px;
+  background: var(--white);
+  border-radius: 10px;
+}
+.quote-card__logo img { height: 48px; width: auto; max-width: 200px; object-fit: contain; }
+.quote-card blockquote { margin: 0; flex: 1; }
+.quote-card__logo--tall img { height: 96px; }
+.quote-card__logo--square img { height: 72px; }
 .quote-card blockquote p { font-size: 17px; line-height: 1.6; color: var(--dark-blue); }
 .quote-card blockquote p::before { content: "\201C"; }
 .quote-card blockquote p::after { content: "\201D"; }
