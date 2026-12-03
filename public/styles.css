@@ -236,6 +236,72 @@ img { display: block; max-width: 100%; }
 
 .hero__note { font-size: 14px; line-height: 1.5; color: var(--muted-on-navy); }
 
+/* What you get: stat rows */
+
+.stats { display: flex; flex-direction: column; gap: 16px; }
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: center;
+  padding: 28px 32px;
+  background: var(--white);
+  border-radius: 16px;
+}
+.stat-row > * { min-width: 0; }
+.stat-row--highlight { border: 2px solid var(--cyan); }
+
+.stat-row__label { display: flex; flex-direction: column; gap: 6px; }
+.stat-row__label p { font-size: 17px; font-weight: 700; color: var(--dark-blue); }
+
+.stat { display: flex; flex-direction: column; }
+.stat__value { font-size: 40px; font-weight: 800; line-height: 1; color: var(--dark-blue); white-space: nowrap; }
+.stat__caption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+.stat-row__note { grid-column: span 2; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+.subhead { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.subhead h3 { font-size: 24px; font-weight: 800; color: var(--dark-blue); }
+.subhead p { font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+/* Tables */
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 8px 8px 0;
+}
+
+table { border-collapse: collapse; width: 100%; }
+
+th, td {
+  text-align: left;
+  vertical-align: middle;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+thead th {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--dark-blue);
+}
+
+tbody th { font-weight: 600; }
+tbody tr:last-child > * { border-bottom: none; }
+
+.col-label { width: 40%; }
+.cell-muted { color: var(--muted); }
+.cell-target { font-weight: 800; font-size: 20px; }
+.cell-target small { font-size: 13px; font-weight: 500; color: var(--muted); }
+
 /* Team / pod cards */
 
 .pod-card {
@@ -335,6 +401,7 @@ img { display: block; max-width: 100%; }
 .quote-card__who { font-size: 15px; font-weight: 800; color: var(--dark-blue); }
 .quote-card__ctx { font-size: 13px; color: var(--muted); }
 .quote-card--wide { grid-column: 1 / -1; }
+.section--surface .quote-card { background: var(--white); }
 .quote-card--wide blockquote p { font-size: 20px; }
 
 /* Figures on navy */
@@ -443,6 +510,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 900px) {
   .grid--3, .grid--2 { grid-template-columns: 1fr; }
   .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pod-switch { order: 3; flex-basis: 100%; justify-content: center; }
   .hero h1 { font-size: 40px; }
   .h2, .cta__copy .h2 { font-size: 30px; }
@@ -461,6 +529,10 @@ img { display: block; max-width: 100%; }
   .lead { font-size: 17px; }
 
   .stat-tile__value { font-size: 40px; }
+  .stat-row { padding: 24px 20px; }
+  .stat-row__label { grid-column: 1 / -1; }
+  .stat__value { font-size: 30px; }
+  .table-wrap table { min-width: 560px; }
   .steps li { padding: 20px; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 14px; }
   .steps li::before { width: 36px; height: 36px; font-size: 16px; }
 
@@ -471,4 +543,8 @@ img { display: block; max-width: 100%; }
 
   .cta-section { padding-top: 64px; padding-bottom: 40px; }
   .site-footer { padding-bottom: 48px; }
+}
+
+@media (max-width: 400px) {
+  .stat-row { grid-template-columns: 1fr; }
 }
