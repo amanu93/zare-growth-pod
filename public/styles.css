@@ -392,18 +392,13 @@ tbody tr:last-child > * { border-bottom: none; }
   border-left: 4px solid var(--cyan);
   border-radius: 16px;
 }
-.quote-card__logo {
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  padding: 8px 14px;
-  background: var(--white);
-  border-radius: 10px;
-}
-.quote-card__logo img { height: 48px; width: auto; max-width: 200px; object-fit: contain; }
+.quote-card__logo { display: flex; align-items: center; min-height: 56px; }
+.quote-card__logo img { width: auto; max-width: 100%; object-fit: contain; }
+.quote-card__logo--mastercard img { height: 96px; }
+.quote-card__logo--pickrell img { height: 36px; }
+.quote-card__logo--keysquare img { height: 56px; border-radius: 6px; }
+.quote-card__logo--exelia img { height: 36px; }
 .quote-card blockquote { margin: 0; flex: 1; }
-.quote-card__logo--tall img { height: 96px; }
-.quote-card__logo--square img { height: 72px; }
 .quote-card blockquote p { font-size: 17px; line-height: 1.6; color: var(--dark-blue); }
 .quote-card blockquote p::before { content: "\201C"; }
 .quote-card blockquote p::after { content: "\201D"; }
