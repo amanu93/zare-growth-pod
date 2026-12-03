@@ -37,6 +37,8 @@ Then open http://localhost:8000.
 
 ## Common edits
 
+- **After changing `styles.css` or `script.js`:** bump the `?v=` value on the `styles.css` and `script.js` links in both pages, so browsers that already have the old file fetch the new one.
+
 - **Booking link:** change `BOOKING_URL` at the top of `public/script.js`. The `href` on the booking buttons in each page is a fallback for visitors without JavaScript, so update it too.
 - **Brand colors:** the CSS variables in `:root` at the top of `public/styles.css`.
 - **Switching to Gotham:** put the licensed `.woff2` files in `public/fonts/`, add `@font-face` rules for them at the top of `styles.css`, and move `"Gotham"` to the front of `--font`. Update the two `<link rel="preload">` tags in `index.html` to point at the Gotham files.
