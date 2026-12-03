@@ -398,6 +398,7 @@ tbody tr:last-child > * { border-bottom: none; }
 .quote-card__logo--pickrell img { height: 36px; }
 .quote-card__logo--keysquare img { height: 56px; border-radius: 6px; }
 .quote-card__logo--exelia img { height: 36px; }
+.quote-card__logo--crdle img { height: 56px; border-radius: 6px; }
 .quote-card blockquote { margin: 0; flex: 1; }
 .quote-card blockquote p { font-size: 17px; line-height: 1.6; color: var(--dark-blue); }
 .quote-card blockquote p::before { content: "\201C"; }
