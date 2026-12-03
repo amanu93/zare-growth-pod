@@ -594,7 +594,6 @@ tbody tr:last-child > * { border-bottom: none; }
 /* CTA and footer */
 
 .cta-section { position: relative; padding: 96px var(--gutter) 64px; border-top: 1px solid var(--rule-on-navy); }
-.site-footer { padding: 0 var(--gutter) 48px; background: #0a293b; }
 
 .cta { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
 .cta__copy { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -603,19 +602,36 @@ tbody tr:last-child > * { border-bottom: none; }
 .cta__link { color: var(--white); }
 .cta__link:hover { color: var(--cyan); }
 
-.footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 28px;
-  border-top: 1px solid var(--rule-on-navy);
+/* Footer: mirrors the zareinnovations.com footer */
+
+.site-footer { background: #020f18; border-top: 1px solid var(--rule-on-navy); padding: 64px var(--gutter) 40px; }
+.site-footer__inner { max-width: var(--container); margin: 0 auto; }
+.site-footer__grid { display: grid; grid-template-columns: 1.25fr 1fr 0.95fr; gap: 40px; }
+.site-footer__wordmark { display: inline-flex; flex-direction: column; text-decoration: none; }
+.site-footer__wordmark span:first-child { font-size: 17px; font-weight: 700; color: var(--white); line-height: 1.2; }
+.site-footer__wordmark span:last-child { font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #40c1c7; }
+.site-footer__wordmark:hover span:first-child { color: var(--cyan); }
+.site-footer ul { padding: 0; list-style: none; }
+.site-footer__contact { display: flex; flex-direction: column; gap: 14px; margin: 26px 0 0; }
+.site-footer__contact li { display: flex; align-items: center; gap: 10px; }
+.site-footer__contact svg { flex: none; width: 18px; height: 18px; color: #40c1c7; }
+.site-footer__contact a { font-size: 13px; color: rgba(226, 240, 244, 0.82); text-decoration: none; }
+.site-footer__label { margin: 6px 0 22px; font-size: 12px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: #40c1c7; }
+.site-footer address { font-style: normal; font-size: 13px; line-height: 2; color: rgba(207, 238, 240, 0.6); }
+.site-footer__links { display: flex; flex-direction: column; gap: 9px; margin: 30px 0 0; }
+.site-footer__links a { font-size: 15px; color: rgba(226, 240, 244, 0.82); text-decoration: none; }
+.site-footer a:hover { color: var(--cyan); }
+.site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--rule-on-navy); }
+.site-footer__bottom p { font-size: 13px; letter-spacing: 0.025em; color: rgba(207, 238, 240, 0.6); }
+.site-footer__sig { display: inline-flex; align-items: center; gap: 3px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 13px; letter-spacing: 0.1em; color: #40c1c7; }
+.site-footer__dash { display: inline-block; width: 1.7em; height: 1.5px; background: currentColor; }
+.site-footer__dash:first-of-type { margin-left: 6px; }
+.site-footer__dot { margin: 0 -2px; }
+.site-footer__cursor { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 2px; background: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer__cursor { animation: footer-blink 1.8s steps(1) infinite; }
 }
-.footer-bottom img { height: 44px; width: auto; }
-.footer-bottom p { font-size: 13px; color: var(--muted-on-navy); }
-.footer-bottom a { color: var(--white); }
-.footer-bottom a:hover { color: var(--cyan); }
+@keyframes footer-blink { 50% { opacity: 0; } }
 
 /* Scroll reveal. script.js adds .reveal only to sections that start below the fold,
    so nothing visible on load is hidden or delayed. */
@@ -636,6 +652,8 @@ tbody tr:last-child > * { border-bottom: none; }
   .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shots { grid-template-columns: 1fr; }
   .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer__grid { grid-template-columns: 1fr; gap: 44px; }
+  .site-footer__links { margin: 26px 0 0; }
   .pod-switch { order: 3; flex-basis: 100%; justify-content: center; padding-top: 4px; }
   .hero { padding-top: 72px; padding-bottom: 80px; }
   .hero h1 { font-size: 46px; }
