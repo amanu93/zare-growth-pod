@@ -305,6 +305,21 @@ img { display: block; max-width: 100%; }
 
 .hero__note { font-size: 14px; line-height: 1.6; color: var(--muted-on-navy); }
 
+/* Callout: a key condition stated next to the numbers it governs */
+
+.callout {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  background: rgba(16, 207, 209, 0.08);
+  border: 1px solid var(--cyan-line);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+}
+.callout p { font-size: 16px; line-height: 1.55; color: var(--dark-blue); }
+.callout strong { font-weight: 700; }
+
 /* Outcome rows */
 
 .stats { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); overflow: hidden; }
@@ -656,6 +671,7 @@ tbody tr:last-child > * { border-bottom: none; }
   .quote-card--wide blockquote p { font-size: 18px; }
 
   .grid--4 { grid-template-columns: 1fr; }
+  .callout { align-items: flex-start; padding: 18px 20px; }
 
   .cta-section { padding-top: 64px; padding-bottom: 48px; }
 }
