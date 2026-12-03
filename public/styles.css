@@ -429,6 +429,33 @@ tbody tr:last-child > * { border-bottom: none; }
 }
 .shot figcaption { font-size: 14px; line-height: 1.5; color: var(--muted); }
 
+/* Other build projects */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.project-card__logo { display: flex; align-items: center; height: 48px; margin-bottom: 8px; }
+.project-card__logo img { width: auto; max-width: 100%; object-fit: contain; }
+.project-card__logo--wide img { height: 28px; }
+.project-card__logo--mid img { height: 44px; }
+.project-card__logo--square img { height: 44px; border-radius: 6px; }
+.project-card__tag { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.project-card h4 { font-size: 18px; font-weight: 800; color: var(--dark-blue); }
+.project-card h4 span { font-weight: 400; color: var(--muted); font-size: 15px; }
+.project-card p:not(.project-card__tag) { font-size: 15px; line-height: 1.55; color: var(--dark-blue); }
+.project-card--cta { background: var(--dark-blue); border-color: var(--dark-blue); }
+.project-card--cta .project-card__tag { color: var(--cyan); }
+.project-card--cta h4 { color: var(--white); }
+.project-card--cta p:not(.project-card__tag) { color: var(--muted-on-navy); }
+.project-card--cta .btn { margin-top: auto; align-self: flex-start; }
+.project-card--cta :focus-visible { outline-color: var(--cyan); }
+
 /* Figures on navy */
 
 .stat-tile {
