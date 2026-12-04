@@ -37,6 +37,14 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Womentor feature list */
+.platform-features { margin: 8px 0 40px; }
+.platform-features h3 { font-size: 18px; font-weight: 700; color: var(--dark-blue); }
+.platform-features ul { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.platform-features li { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--white); border: 1px solid var(--border); border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--dark-blue); }
+.platform-features svg { width: 18px; height: 18px; flex: none; color: var(--teal); }
+.platform-features__more { background: transparent !important; border-style: dashed !important; color: var(--muted) !important; }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
