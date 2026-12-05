@@ -1,18 +1,19 @@
 # Handoff: put Growth Pods and Build Pods live on zareinnovations.com
 
-Paste this whole file as the first message to a new Claude Code session that has the zareinnovations.com website repository checked out. It is self-contained.
+Paste this whole file as the first message to a new Claude Code session that has **`amanu93/zarewebsite`** checked out. That is the target repo; all work lands there. It is self-contained.
 
 ---
 
 ## 0. Your job, in one paragraph
 
-Zare Innovations sells two packaged offers: **Growth Pods** (a dedicated sales, marketing and automation team) and **Build Pods** (a fully managed tech team embedded in the client's company). Both already exist as native Next.js pages at `/pods/growth` and `/pods/build` in the `amanu93/zarewebsite` repo, but they are **not live** on zareinnovations.com (both URLs return 404 there). Since those pages were built, the standalone test site (`https://zare-growth-pod.vercel.app/` and `/build-pods/`, repo `amanu93/zare-growth-pod`) received further approved changes. Your job:
+Zare Innovations sells two packaged offers: **Growth Pods** (a dedicated sales, marketing and automation team) and **Build Pods** (a fully managed tech team embedded in the client's company). Both already exist as native Next.js pages at `/pods/growth` and `/pods/build` on `main` in **`amanu93/zarewebsite`** (the repo you are working in). Since those pages were built, the standalone test site (`https://zare-growth-pod.vercel.app/` and `/build-pods/`, repo `amanu93/zare-growth-pod`) received further approved changes. Your job:
 
-1. Find out which repository and branch actually deploy zareinnovations.com, and get the pods pages into it.
-2. Port the newer changes listed in section 5 so the Next.js pages match the test site.
-3. Integrate the pages into the site (section 6) without touching the homepage content.
-4. Add SEO and AEO (answer engine optimisation) as specified in section 7.
-5. Verify (section 9) and open a PR following the repo's own workflow.
+1. Port the newer changes listed in section 5 so the Next.js pages match the test site.
+2. Integrate the pages into the site (section 6) without touching the homepage content.
+3. Add SEO and AEO (answer engine optimisation) as specified in section 7.
+4. Verify (section 9) and open a PR against `main` in `amanu93/zarewebsite` (section 2).
+
+Deploying to zareinnovations.com is out of scope; Emanuel handles that separately.
 
 ---
 
@@ -43,23 +44,18 @@ Read `CLAUDE.md` in the repo first. Key points (summarised; the file is authorit
 - Reveals gated on `html.anim`; respect `prefers-reduced-motion`.
 - **No trailers in commits or PR bodies** (no Co-Authored-By, no "Generated with Claude").
 - Do not touch `Dockerfile*`, `docker-compose*`, `deploy.sh`, `.github/` without a maintainer's go-ahead. Do not add dependencies.
-- Branch from `origin/dev`, rebase before the PR, PR against `dev`, never against `main`.
+- CLAUDE.md says to branch from `origin/dev` and PR against `dev`, but **`amanu93/zarewebsite` has no `dev` branch**. Branch from `origin/main` and PR against `main` (this is how the pods PRs #10 and #11 were done). Everything else in CLAUDE.md applies.
 - Verify with `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, and the browser at 1440 and 375.
 
 ---
 
-## 2. Step one: find the production repo (do this before writing code)
+## 2. Target repo and branch
 
-What we know:
-
-- `amanu93/zarewebsite` has the pods pages on `main` (PR #10, commit `6a3926b`; PR #11, commit `35b0f85`; merge `846e9bd`). That repo has **no `dev` branch**, and pushing to its `main` did **not** make `/pods/*` appear on zareinnovations.com.
-- The repo's CLAUDE.md describes a `dev` branch that auto-deploys to a dev server via GitHub Actions and `deploy.sh` (Docker Compose over SSH), with `main` as production promoted by a maintainer. zareinnovations.com runs on Zare's own server behind nginx, not Vercel.
-
-So zareinnovations.com is most likely deployed from a **different repository** (probably an organisation-owned copy) that has `dev`. Do this:
-
-1. Run `git remote -v` and `git branch -r` in your checkout. If you see `origin/dev`, you are in the production repo. If not, stop and ask Emanuel which repository and branch production deploys from, and who runs the deploy.
-2. Check whether that repo already has `src/content/pods.ts` and `src/app/(site)/pods/`. If not, bring them over from `amanu93/zarewebsite` (section 4 lists the exact files). Cherry-picking `6a3926b` and `35b0f85` should apply cleanly if the codebases match; otherwise copy the files and adapt.
-3. The final deploy (promoting `dev` to `main` and running the server deploy) is a maintainer's step. Your deliverable is a verified PR against `dev`, plus a clear note of what the maintainer must do.
+- Repo: **`amanu93/zarewebsite`**. The pods pages are already on `main` (PR #10, commit `6a3926b`; PR #11, commit `35b0f85`; merge `846e9bd`). Section 4 lists the files.
+- Start: `git fetch origin && git checkout -b feat/pods-live origin/main`.
+- Before the PR: `git fetch origin && git rebase origin/main`, then verify (section 9).
+- PR: against `main`. Do not push to `main` directly. Use `gh api` REST if `gh pr create` is unavailable.
+- Deploying to zareinnovations.com is not part of this task.
 
 ---
 
@@ -347,13 +343,12 @@ Rules: answer first, in one or two sentences, then a short detail. Use only fact
 
 ## 8. Open items to raise with Emanuel (do not decide these yourself)
 
-1. Which repository and branch deploy zareinnovations.com, and who runs the deploy (section 2).
-2. Final wording of the FAQ answers (7.3) and whether to add a dated pricing line.
-3. Original high-resolution files for the six logos extracted from the PDF (Sabbell, Gursha, Just Kids, Sunbeam ABA Center, AHF, Kazana Group).
-4. Confirm ready-made mentorship plan templates are live in Womentor.
-5. Permission to show the CRDLE quote and logo (the quote is used verbatim).
-6. Battle chart: the agency figures are Zare's estimates and the competitor cells are generalisations; English proficiency is described as "assessed", not "higher", because there is no data. Keep it that way unless he supplies a source.
-7. Whether the footer should show his name and email or the general `info@` address.
+1. Final wording of the FAQ answers (7.3) and whether to add a dated pricing line.
+2. Original high-resolution files for the six logos extracted from the PDF (Sabbell, Gursha, Just Kids, Sunbeam ABA Center, AHF, Kazana Group).
+3. Confirm ready-made mentorship plan templates are live in Womentor.
+4. Permission to show the CRDLE quote and logo (the quote is used verbatim).
+5. Battle chart: the agency figures are Zare's estimates and the competitor cells are generalisations; English proficiency is described as "assessed", not "higher", because there is no data. Keep it that way unless he supplies a source.
+6. Whether the footer should show his name and email or the general `info@` address.
 
 ---
 
@@ -369,6 +364,6 @@ Rules: answer first, in one or two sentences, then a short detail. Use only fact
 
 ## 10. Deliverables
 
-1. A branch from `origin/dev` with: the pods pages (ported if missing), all section 5 changes, the section 6 integration, and the section 7 SEO/AEO work. Small commits, `type(scope): what changed`, no trailers.
-2. A PR against `dev`: bullets naming the files touched, plus a "Needs Emanuel" list (section 8) and the maintainer's deploy step.
-3. A short report back to Emanuel: what changed, what you verified and how, what is still open, and the exact step needed to make it live on zareinnovations.com.
+1. A branch from `origin/main` in `amanu93/zarewebsite` with: all section 5 changes, the section 6 integration, and the section 7 SEO/AEO work. Small commits, `type(scope): what changed`, no trailers.
+2. A PR against `main`: bullets naming the files touched, plus a "Needs Emanuel" list (section 8).
+3. A short report back to Emanuel: what changed, what you verified and how, and what is still open.
