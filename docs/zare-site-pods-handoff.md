@@ -364,7 +364,7 @@ Rules: answer first, in one or two sentences, then a short detail. Use only fact
 - Accessibility: axe (or Lighthouse) with no violations; heading outline h1 to h2 to h3; focus states visible; reduced motion respected.
 - View source on each page: JSON-LD present and valid; prices match the page; canonical correct; OG image route returns a 1200x630 PNG.
 - `/sitemap.xml`, `/robots.txt` and `/llms.txt` respond.
-- Grep your diff for em dashes (`—`) and for the banned words. There must be none in new copy.
+- Grep your diff for em dashes (Unicode U+2014) and for the banned words. There must be none in new copy.
 - Compare each page side by side with `https://zare-growth-pod.vercel.app/` and `/build-pods/`. Content should match, apart from the deliberate additions in sections 6 and 7.
 
 ## 10. Deliverables
